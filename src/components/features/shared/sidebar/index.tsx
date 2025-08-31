@@ -58,7 +58,7 @@ const totalItems = service.length
             service.map((item) => <ServiceItem key={item.id} data={item} />)
           )}
         </div>
-        
+
       </SheetContent>
     </Sheet>
   );

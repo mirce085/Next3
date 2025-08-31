@@ -14,7 +14,8 @@ import { useServiceStore } from "../store/service-store";
 import { UserProps } from "../../helpers/interfaces/user-props";
 
 export default function ServiceItem({ data }: { data: UserProps }) {
-  const { removeService } = useServiceStore();
+  const { service, removeAll } = useServiceStore();
+  const num = service.find(x => x.id === data.id)?.qty;
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("en-US", {
       month: "short",
@@ -38,6 +39,9 @@ export default function ServiceItem({ data }: { data: UserProps }) {
     <Card className="mb-3 bg-white/5 border-white/10 hover:bg-white/10 transition-colors cursor-pointer group relative">
       <CardHeader className="pb-2">
         <CardTitle className="text-white text-sm font-medium line-clamp-2 group-hover:text-blue-300 transition-colors">
+          {num}
+        </CardTitle>
+        <CardTitle className="text-white text-sm font-medium line-clamp-2 group-hover:text-blue-300 transition-colors">
           {data.name}
         </CardTitle>
       </CardHeader>
@@ -59,7 +63,7 @@ export default function ServiceItem({ data }: { data: UserProps }) {
       </CardContent>
       <CardFooter className="absolute bottom-12 right-0">
         <Button
-          onClick={() => removeService(data.id)}
+          onClick={() => removeAll(data.id)}
           size="icon"
           className="border border-red-600 transition-all duration-300 cursor-pointer hover:bg-red-200"
         >
